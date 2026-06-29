@@ -1,0 +1,37 @@
+name: Deploy to GCP
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    branches: [main]
+    types:
+      - completed
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Keyless auth via Workload Identity Federation - no JSON key stored
+      # in repository secrets. Requires a Workload Identity Pool and
+      # Provider configured in GCP, plus a service account bound to it.
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Submit Cloud Build
+        run: |
+          gcloud builds submit --config cloudbuild.yaml \
+            --substitutions=_REGION=${{ vars.GCP_REGION }},_AR_REPO=${{ vars.GCP_AR_REPO }},_CLOUDSQL_INSTANCE=${{ vars.GCP_CLOUDSQL_INSTANCE }},_DB_SECRET_NAME=${{ vars.GCP_DB_SECRET_NAME }} \
+            --project=${{ vars.GCP_PROJECT_ID }}

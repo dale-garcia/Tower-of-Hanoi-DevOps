@@ -1,0 +1,52 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #050505;
+  --bg-soft: #121214;
+  --panel-border: rgba(255, 255, 255, 0.14);
+  --panel-border-strong: rgba(255, 255, 255, 0.3);
+  --white: #ffffff;
+  --silver: #c7c7cc;
+  --grey-300: #9a9aa1;
+  --grey-500: #6b6b72;
+  --grey-700: #3a3a3f;
+  --grey-900: #1c1c1f;
+  --metal-gradient: linear-gradient(135deg, #ffffff 0%, #e8e8ec 18%, #fafafa 32%, #8e8e96 50%, #fafafa 68%, #e8e8ec 82%, #ffffff 100%);
+  --text: #f1f1f3;
+  --text-dim: #8b8b92;
+  --text-faint: #4d4d54;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: var(--bg);
+}
+
+body {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"><path d="M4 16 L4 8 L7.3 13 L12 5 L16.7 13 L20 8 L20 16 Z" fill="white" fill-opacity="0.92" stroke="white" stroke-width="0.6" stroke-linejoin="round"/></svg>') 4 5, auto;
+}
+
+button, input, select, .pole-wrapper, [role="button"], summary {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 16 L4 8 L7.3 13 L12 5 L16.7 13 L20 8 L20 16 Z" fill="white" stroke="white" stroke-width="0.6" stroke-linejoin="round"/></svg>') 4 5, pointer;
+}
+
+::selection {
+  background: var(--white);
+  color: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

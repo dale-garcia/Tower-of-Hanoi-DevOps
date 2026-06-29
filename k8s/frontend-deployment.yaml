@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  labels:
+    app: hanoi
+    tier: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hanoi
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        app: hanoi
+        tier: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: hanoi-frontend:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+          env:
+            - name: BACKEND_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: hanoi-config
+                  key: BACKEND_HOST
+            - name: PORT
+              value: "80"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 15
